@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Arial', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .container {
+        background: rgba(255,255,255,0.85);
+        padding: 20px;
+        max-width: 90%;
+        width: 400px;
+        border-radius: 15px;
+    }
+
+    h2, p {
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+        background: #ff6f91;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+<body id="body">
+
+<!-- 🎵 MUSIC -->
+<audio id="music1" src="PYARI_AMAANAT_-_Arpit_Bala,_@aodgotit__,__@angadsvirk___Official Music Video_(256k)_bass_mixed.mp3" loop></audio>
+<audio id="music2" src="Happy_Birthday(256k).mp3" loop></audio>
+
+<!-- STEP 1 -->
+<div class="container" id="step1">
+    <h2>Enter your name</h2>
+    <input type="text" id="nameInput" placeholder="Your name">
+    <button onclick="checkName()">Continue</button>
+</div>
+
+<!-- WRONG NAME -->
+<div class="container hidden" id="wrongName">
+    <p>sorry my friend this is not for you sorry</p>
+</div>
+
+<!-- STEP 2 -->
+<div class="container hidden" id="step2">
+    <p>How is your day and life?</p>
+    <button onclick="goBad()">Bad</button>
+    <button onclick="goGood()">Good</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="container hidden" id="badScreen">
+    <p>
+        Is everything okay?<br><br>
+        Hey, it's your birthday today, why are you sad?<br>
+        Enjoy yourself! Remember the good things.<br>
+        Every day isn't the same, but if you look for the good in the bad, you'll find happiness.<br>
+        Why are you taking tension?<br>
+        Everything will have been alright.<br>
+        Whatever shortcomings or problems there are, everything will be solved.<br>
+        It's your birthday, enjoy.
+    </p>
+    <button onclick="goGood()">Next</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="container hidden" id="goodScreen">
+    <p>
+        Hi, how are you?<br><br>
+        I hope your day is going well.<br>
+        If you're reading this in the morning, I hope your day goes well.<br><br>
+        I know that seeing your photo here, you might be wondering where all this came from and what it's doing here.<br><br>
+        It's a long story, maybe I'll tell you sometime, but today is your birthday, so let's concentrate on that.<br><br>
+        I know we don't talk much, and we're not close friends, but consider this a small gift from me.<br>
+        I made this for you.<br><br>
+        So, Happy Birthday again! I hope you liked it.
+    </p>
+</div>
+
+<script>
+    const body = document.getElementById("body");
+    const music1 = document.getElementById("music1");
+    const music2 = document.getElementById("music2");
+
+    function hideAll() {
+        document.querySelectorAll(".container").forEach(c => c.classList.add("hidden"));
+    }
+
+    function checkName() {
+        music1.play();
+
+        const name = document.getElementById("nameInput").value.trim().toLowerCase();
+
+        if (name === "aadya" || name === "aadya sinha") {
+            hideAll();
+            document.getElementById("step2").classList.remove("hidden");
+            body.style.backgroundImage = "url('background1.jpg')";
+        } else {
+            hideAll();
+            document.getElementById("wrongName").classList.remove("hidden");
+            body.style.backgroundImage = "url('wrong_bg.jpg')";
+        }
+    }
+
+    function goBad() {
+        hideAll();
+        document.getElementById("badScreen").classList.remove("hidden");
+        body.style.backgroundImage = "url('bad_bg.jpg')";
+    }
+
+    function goGood() {
+        hideAll();
+        document.getElementById("goodScreen").classList.remove("hidden");
+
+        music1.pause();
+        music1.currentTime = 0;
+        music2.play();
+
+        body.style.backgroundImage = "url('good_bg.jpg')";
+    }
+</script>
+
+</body>
+</html>
